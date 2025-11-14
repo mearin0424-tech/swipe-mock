@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>縦スワイプ ページ</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* ページ全体のスタイル */
+    html, body {
+      position: relative;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden; /* スクロールバーを非表示 */
+    }
+
+    /* 2. Swiperコンテナのスタイル (画面全体に広げる) */
+    .swiper {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 3. 各カード（スライド）のスタイル */
+    .swiper-slide {
+      /* カード内の文字を中央揃え */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      /* カードの見た目 */
+      font-size: 3rem; /* 文字サイズ */
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2); /* 文字に影 */
+    }
+
+    /* カードごとに背景色を変更 (分かりやすくするため) */
+    .swiper-slide:nth-child(1) { background-color: #845ec2; }
+    .swiper-slide:nth-child(2) { background-color: #d65db1; }
+    .swiper-slide:nth-child(3) { background-color: #ff6f91; }
+    .swiper-slide:nth-child(4) { background-color: #ff9671; }
+    .swiper-slide:nth-child(5) { background-color: #ffc75f; }
+
+    /* 4. スワイプガイドのスタイル */
+    .swipe-guide {
+      position: fixed; /* 画面下部に固定 */
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      
+      /* 見た目 */
+      text-align: center;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* 矢印のアニメーション */
+    .swipe-guide .arrow {
+      width: 16px;
+      height: 16px;
+      border-top: 3px solid white;
+      border-right: 3px solid white;
+      transform: rotate(-45deg);
+      margin: 0 auto 8px auto;
+      
+      /* 上にバウンドするアニメーション */
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0) rotate(-45deg);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-15px) rotate(-45deg);
+        opacity: 0.5;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">ほげほげ</div>
+      <div class="swiper-slide">ふがふが</div>
+      <div class="swiper-slide">ぴよぴよ</div>
+      <div class="swiper-slide">さいごのカード</div>
+    </div>
+  </div>
+
+  <div class="swipe-guide">
+    <div class="arrow"></div>
+    <div>上へスワイプ</div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    const swiper = new Swiper('.swiper', {
+      // 必須: スワイプ方向を「縦」に設定
+      direction: 'vertical',
+      
+      // マウスホイールでも操作できるようにする
+      mousewheel: true,
+      
+      // スライドを掴むカーソルを有効にする
+      grabCursor: true,
+    });
+  </script>
+
+</body>
+</html>
